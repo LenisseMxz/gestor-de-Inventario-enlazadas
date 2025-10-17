@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario de listas enlazadas</title>
+    <script src="producto.js"></script>
+    <script src="inventario.js"></script>
+</head>
+<body>
+     <form>
+            <label for="txtCod">
+                Codigo:<input type="number" id="txtCod">
+            </label>
+            <label for="txtNom">
+                Nombre:<input type="text" id="txtNom">
+            </label>
+            <label>
+                Precio:<input type="number" id="txtPre">
+            </label>
+            <label>
+                Cantidad:<input type="number" id="txtCan" value="1">
+            </label>
+            <br>
+            <br>
+            <button type="button" id="btnAdd">Agregar</button>
+            <button type="reset">Cancelar</button>
+            <button type="button" id="btnDelete">Eliminar</button>
+            <button type="button" id="btnList">Listar</button>
+            <button type="button" id="btnFind">Buscar</button>
+            <button type="button" id="btnInsert">Insertar</button>
+            <button type="button" id="btnAddFirst">Agregar a inicio</button>
+            <button type="button" id="btnExtractFirst">Extraer primero</button>
+            <!--CHECKING-->
+        </form>
+    </div>
+    <div id="detalles"></div>
+    <script>
+        const miInv = new Inventario();
+        
+        const btnAdd = document.getElementById("btnAdd");  
+        btnAdd.addEventListener("click",()=>{
+            let codigo = parseInt(document.getElementById("txtCod").value);
+            let nombre = document.getElementById("txtNom").value;
+            let precio = document.getElementById("txtPre").value;
+            let cantidad = document.getElementById("txtCan").value;
+            let producto = new Producto(codigo, nombre, cantidad, precio);
+            let msg = document.getElementById("detalles");
+            msg.innerHTML = "";
+            msg.innerHTML += miInv.agregar(producto) + producto.infoHtml();
+        })
+
+        const btnDelete= document.getElementById("btnDelete");  
+        btnDelete.addEventListener("click",()=>{
+            let codigo = parseInt(document.getElementById("txtCod").value);
+            let msg = document.getElementById("detalles");
+            msg.innerHTML = "";
+            msg.innerHTML += miInv.eliminar(codigo);
+        })
+
+        const btnFind= document.getElementById("btnFind");  
+        btnFind.addEventListener("click",()=>{
+            let codigo = parseInt(document.getElementById("txtCod").value);
+            let msg = document.getElementById("detalles");
+            msg.innerHTML = "";
+            msg.innerHTML += miInv.buscar(codigo);
+        })
+
+        const btnList = document.getElementById("btnList");
+        btnList.addEventListener("click", ()=>{
+            let msg = document.getElementById("detalles");
+            msg.innerHTML = "";
+            msg.innerHTML += `${miInv.listar()}`;
+        })
+
+        const btnInsert = document.getElementById("btnInsert");  
+        btnInsert.addEventListener("click",()=>{
+            let codigo = parseInt(document.getElementById("txtCod").value);
+            let nombre = document.getElementById("txtNom").value;
+            let precio = document.getElementById("txtPre").value;
+            let cantidad = document.getElementById("txtCan").value;
+            let producto = new Producto(codigo, nombre, cantidad, precio);
+            let posicion = prompt("Escribe la posición");
+            let msg = document.getElementById("detalles");
+            msg.innerHTML = "";
+            msg.innerHTML += miInv.insertar(producto, posicion) + producto.infoHtml();
+        })
+
+        const btnAddFirst = document.getElementById("btnAddFirst");
+        btnAddFirst.addEventListener("click", ()=>{
+            let codigo = parseInt(document.getElementById("txtCod").value);
+            let nombre = document.getElementById("txtNom").value;
+            let precio = document.getElementById("txtPre").value;
+            let cantidad = document.getElementById("txtCan").value;
+            let producto = new Producto(codigo, nombre, cantidad, precio);
+            let msg = document.getElementById("detalles");
+            msg.innerHTML = "";
+            msg.innerHTML += miInv.agregarInicio(producto) + producto.infoHtml();
+        })
+
+        const btnExtractFirst = document.getElementById("btnExtractFirst");
+        btnExtractFirst.addEventListener("click", ()=>{
+            let msg = document.getElementById("detalles");
+            msg.innerHTML = "";
+            msg.innerHTML += miInv.extraerPrimero();
+        })
+    </script>
+</body>
+</html>
